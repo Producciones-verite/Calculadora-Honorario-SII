@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Calculadora que SIIrve</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f8f8;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background-color: #003366;
+        padding: 15px;
+        color: white;
+        font-size: 1.5em;
+        font-weight: bold;
+        text-align: center;
+    }
+    main {
+        max-width: 800px;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input, button {
+        padding: 10px;
+        margin: 5px;
+        font-size: 1.1em;
+    }
+    button {
+        background-color: #ff6600;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #e65c00;
+    }
+    .resultado {
+        background-color: #eef5ff;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    .panel-falso {
+        background: #f2f2f2;
+        padding: 10px;
+        margin-top: 20px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+    footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9em;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>La Calculadora que SIIrve</header>
+
+<main>
+    <h2>Bienvenido, Diego Nicolás Bastías Alfaro</h2>
+    <p>Esta herramienta te ayuda a calcular cuánto debes poner como <strong>Total Honorarios</strong> en el SII para recibir exactamente el monto que quieres después de la retención del 14,5%.</p>
+    <p>¿Por qué pasa esto? El sistema del SII aplica la retención sobre el bruto, no sobre el valor que deseas recibir. Por eso, si pones el valor que quieres recibir directamente como total, al final te llegará menos dinero. Aquí calculamos el bruto exacto que debes declarar para que, después de la retención, recibas lo que esperas.</p>
+
+    <div class="panel-falso">
+        <h3>Panel de Usuario SII</h3>
+        <p>RUT: 18.243.213-K</p>
+        <p>Nombre: Diego Nicolás Bastías Alfaro</p>
+        <p>Estado: Conectado a servicios online</p>
+    </div>
+
+    <div class="panel-falso">
+        <h3>Historial de Boletas (últimos 3 meses)</h3>
+        <ul>
+            <li>Boleta #00123 — $52.632 — Emitida</li>
+            <li>Boleta #00122 — $100.000 — Emitida</li>
+            <li>Boleta #00121 — $35.000 — Emitida</li>
+        </ul>
+    </div>
+
+    <h3>Calculadora</h3>
+    <p>Ingresa el monto que quieres recibir (A Recibir):</p>
+    <input type="number" id="netoDeseado" placeholder="Ej: 45000">
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="resultado" id="resultado" style="display:none;">
+        <h3>Resultado</h3>
+        <p><strong>Total Honorarios:</strong> <span id="totalHonorarios"></span></p>
+        <p><strong>Retención (14,5%):</strong> <span id="retencion"></span></p>
+        <p><strong>A Recibir:</strong> <span id="aRecibir"></span></p>
+    </div>
+</main>
+
+<footer>
+    Herramienta no oficial inspirada en la experiencia real con el SII. Uso personal.
+</footer>
+
+<script>
+function calcular() {
+    const neto = parseFloat(document.getElementById("netoDeseado").value);
+    if (isNaN(neto) || neto <= 0) {
+        alert("Por favor ingresa un monto válido.");
+        return;
+    }
+    const retencionRate = 0.145;
+    const bruto = Math.ceil(neto / (1 - retencionRate));
+    const retencion = Math.round(bruto * retencionRate);
+
+    document.getElementById("totalHonorarios").innerText = "$" + bruto.toLocaleString("es-CL");
+    document.getElementById("retencion").innerText = "$" + retencion.toLocaleString("es-CL");
+    document.getElementById("aRecibir").innerText = "$" + neto.toLocaleString("es-CL");
+
+    document.getElementById("resultado").style.display = "block";
+}
+</script>
+
+</body>
+</html>
